@@ -4,10 +4,527 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simiyu Davies Wekesa - DBIT Student Profile</title>
-    <!-- No CSS - pure HTML structure only -->
+    <style>
+        /* ========== CSS RESET & BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --border-color: #dee2e6;
+            --success-color: #27ae60;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f4f4f4;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        h2 {
+            font-size: 2rem;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 1rem;
+            margin-top: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* ========== HEADER & NAVIGATION ========== */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            color: white;
+            border-bottom: 3px solid var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        nav h2 {
+            color: white;
+            border-left: none;
+            margin-top: 0;
+            font-size: 1.3rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        nav ul li a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* ========== MAIN CONTENT SECTIONS ========== */
+        main {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        section {
+            margin-bottom: 3rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        /* ========== FIGURE & IMAGES ========== */
+        figure {
+            float: right;
+            margin: 0 0 1rem 2rem;
+            text-align: center;
+            max-width: 200px;
+        }
+
+        img {
+            border-radius: 50%;
+            border: 4px solid var(--secondary-color);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        figcaption {
+            font-style: italic;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* ========== BLOCKQUOTE ========== */
+        blockquote {
+            background-color: var(--light-bg);
+            border-left: 5px solid var(--accent-color);
+            padding: 1rem 2rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            border-radius: 0 10px 10px 0;
+            clear: both;
+        }
+
+        blockquote cite {
+            display: block;
+            text-align: right;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* ========== LISTS ========== */
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        ul li {
+            list-style-type: square;
+        }
+
+        ul li ul {
+            margin-top: 0.5rem;
+        }
+
+        /* ========== TABLES ========== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        caption {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+
+        tr:hover {
+            background-color: #e9ecef;
+        }
+
+        /* ========== DEFINITION LISTS (HTML Documentation) ========== */
+        dl {
+            background-color: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        dt {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 0.3rem;
+        }
+
+        dt:first-of-type {
+            margin-top: 0;
+        }
+
+        dd {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--accent-color);
+        }
+
+        dd p {
+            margin-bottom: 0.5rem;
+        }
+
+        code {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* ========== DETAILS/SUMMARY ========== */
+        details {
+            background-color: var(--light-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        summary {
+            font-weight: bold;
+            color: var(--secondary-color);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        summary:hover {
+            color: var(--accent-color);
+        }
+
+        details p {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 5px;
+        }
+
+        /* ========== FORMS ========== */
+        fieldset {
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        legend {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        label {
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ========== ADDRESS ========== */
+        address {
+            background-color: var(--light-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            font-style: normal;
+            border-left: 4px solid var(--success-color);
+            margin: 1rem 0;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+            color: white;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--accent-color), transparent);
+            margin: 1rem 0;
+        }
+
+        small {
+            opacity: 0.8;
+        }
+
+        /* ========== BACK TO TOP BUTTON ========== */
+        footer p:last-child a {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            figure {
+                float: none;
+                margin: 1rem auto;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            nav ul li a {
+                display: block;
+                text-align: center;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            textarea {
+                width: 100%;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            header {
+                padding: 1rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            blockquote {
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* ========== PRINT STYLES ========== */
+        @media print {
+            nav, form, button, footer p:last-child {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            a {
+                color: black;
+                text-decoration: none;
+            }
+
+            img {
+                max-width: 150px;
+            }
+        }
+    </style>
 </head>
 <body>
-
+    <!-- Your existing HTML content remains exactly the same -->
     <header>
         <h1>Simiyu Davies Wekesa</h1>
         <p><strong>DBIT Student | Diploma in Information Technology</strong></p>
@@ -366,9 +883,9 @@
             <h3>Other Ways to Connect</h3>
             <address>
                 <p><strong>Simiyu Davies Wekesa</strong></p>
-                <p>DBIT Student, <div KCAU=""></div></p>
+                <p>DBIT Student, KCA University</p>
                 <p>Email: <a href="mailto:simiyu.davies@example.com">simiyu.davies@gmail.com</a></p>
-                <
+                <p>Phone: [Your Phone Number]</p>
             </address>
         </section>
     </main>
@@ -382,11 +899,11 @@
         </p>
         
         <p>
-            © 2026 Simiyu Davies Wekesa. This page was built with <strong>pure HTML</strong> to demonstrate semantic structure and markup knowledge.
+            © 2026 Simiyu Davies Wekesa. This page was built with <strong>pure HTML and CSS</strong> to demonstrate semantic structure, markup knowledge, and modern styling techniques.
         </p>
         
         <p>
-            <small>This website is part of an HTML assignment demonstrating understanding of web document structures.</small>
+            <small>This website is part of an HTML/CSS assignment demonstrating understanding of web document structures and presentation.</small>
         </p>
         
         <!-- 
